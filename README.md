@@ -140,6 +140,8 @@ The domains need a public Route 53 zone in the same account, where the module va
 
 ## Deploy
 
+New to AWS? [`docs/`](docs/README.md) walks through every step with screenshots: the AWS account, Terraform and the AWS CLI, an IAM user for Terraform, Google Contacts and iCloud.
+
 ### What you need
 
 1. An S3 bucket for Terraform state (the S3 backend with the native lockfile, Terraform 1.10+).
@@ -220,6 +222,7 @@ The tests use no network: DynamoDB, S3, Cognito, SSM, SES and the People API are
 | `main.tf`, `terraform.tf`, `variables.tf`, `outputs.tf` | The module: its providers (`aws`, `aws.global`), inputs and outputs |
 | `demo/` | The public demo, a call of the module, and the moves of its state |
 | `examples/production/` | A starting point for production |
+| `docs/` | Setup guides with screenshots: AWS account, Terraform, IAM user, Google, iCloud |
 
 ## Limitations
 

@@ -11,6 +11,10 @@
 - The module is in the Terraform Registry as `Tozapid/contacts-serverless/aws`, and the repository is renamed to `terraform-aws-contacts-serverless`, the name the Registry takes. A site takes the module as `source = "Tozapid/contacts-serverless/aws"` with `version = "X.Y.Z"` instead of `git::…?ref=vX.Y.Z`; the old address of the repository still redirects, so a site on a git source keeps working.
 - `releases_repository` defaults to `Tozapid/terraform-aws-contacts-serverless`, and the link to the source on the sign-in page goes there.
 
+### Fixed
+
+- The release of a version is the tag `v0.8.3`, as the entry of this changelog writes it; the latest releases before it went out as tags without the `v`, such as `0.8.2`, and stay so. Settings → Version lists the releases of both kinds.
+
 ## v0.8.2
 
 ### Changed

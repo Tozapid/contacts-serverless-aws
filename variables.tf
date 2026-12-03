@@ -116,7 +116,7 @@ variable "photos_key_from" {
 
 variable "releases_repository" {
   type        = string
-  default     = "Tozapid/contacts-serverless-aws"
+  default     = "Tozapid/terraform-aws-contacts-serverless"
   description = "GitHub repository (owner/name) whose releases the settings compare the version of the site with. Empty turns the check off."
 }
 

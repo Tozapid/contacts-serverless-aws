@@ -1,6 +1,6 @@
 # Production: your own domains, the sync with devices, Google and iCloud, no
-# public sign-in and no reset. Pin the module to a release tag; a newer
-# release is a change of ref.
+# public sign-in and no reset. Pin the module to a release; a newer release
+# is a change of version.
 terraform {
   required_version = ">= 1.10.0"
 
@@ -28,7 +28,8 @@ provider "aws" {
 }
 
 module "contacts" {
-  source = "git::https://github.com/Tozapid/contacts-serverless-aws.git?ref=v0.8.2"
+  source  = "Tozapid/contacts-serverless/aws"
+  version = "0.8.3"
 
   providers = {
     aws        = aws

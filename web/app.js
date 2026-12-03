@@ -27,7 +27,7 @@
   // The site's domain (var.domain_name) names the authenticator entry and
   // the Apple profile.
   const ISSUER = "Contacts " + config.domain;
-  const REPOSITORY = "https://github.com/Tozapid/contacts-serverless-aws";
+  const REPOSITORY = "https://github.com/Tozapid/terraform-aws-contacts-serverless";
   const PROFILE_ID = String(config.domain).split(".").reverse().join(".");
   // The language is the Cognito attribute "locale" of the user; the browser
   // keeps a copy so that the sign-in page speaks it too.

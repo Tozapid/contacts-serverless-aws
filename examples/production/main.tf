@@ -29,7 +29,7 @@ provider "aws" {
 
 module "contacts" {
   source  = "Tozapid/contacts-serverless/aws"
-  version = "0.8.2"
+  version = "0.8.3"
 
   providers = {
     aws        = aws

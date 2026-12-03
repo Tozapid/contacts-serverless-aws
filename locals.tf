@@ -43,8 +43,9 @@ locals {
   python_runtime      = "python3.15"
   python_lazy_imports = "all"
 
-  # The version of this deployment: the newest entry of CHANGELOG.md.
-  version = regex("(?m)^## (v[0-9]+\\.[0-9]+\\.[0-9]+)(?:\\s|$)", file("${path.module}/CHANGELOG.md"))[0]
+  # The version of this deployment: the newest entry of CHANGELOG.md, X.Y.Z
+  # as in the Terraform Registry.
+  version = regex("(?m)^## ([0-9]+\\.[0-9]+\\.[0-9]+)(?:\\s|$)", file("${path.module}/CHANGELOG.md"))[0]
 
   # Google sync (google.tf). The client secret is put into SSM by hand; each
   # user's refresh token is a parameter of its own under the prefix.

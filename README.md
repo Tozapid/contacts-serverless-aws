@@ -89,12 +89,12 @@ The module makes `domain_name` an SES identity (`ses.tf`, unless `ses_identity =
 
 ## Use the module
 
-The root of this repository is the module, published in the Terraform Registry as [`Tozapid/contacts-serverless/aws`](https://registry.terraform.io/modules/Tozapid/contacts-serverless/aws). It makes no providers: the caller passes `aws` (the region of everything but CloudFront) and `aws.global` (`us-east-1`, CloudFront and its certificate). Every release of [`CHANGELOG.md`](CHANGELOG.md) is a tag `vX.Y.Z` and a version of the module in the Registry; a site takes a newer version by a newer `version`, and Settings → Version shows the version of the module and the releases after it.
+The root of this repository is the module, published in the Terraform Registry as [`Tozapid/contacts-serverless/aws`](https://registry.terraform.io/modules/Tozapid/contacts-serverless/aws). It makes no providers: the caller passes `aws` (the region of everything but CloudFront) and `aws.global` (`us-east-1`, CloudFront and its certificate). Every release of [`CHANGELOG.md`](CHANGELOG.md) is a tag `X.Y.Z` and that version of the module in the Registry; a site takes a newer version by a newer `version`, and Settings → Version shows the version of the module and the releases after it.
 
 ```hcl
 module "contacts" {
   source  = "Tozapid/contacts-serverless/aws"
-  version = "0.8.2"
+  version = "0.8.3"
 
   providers = {
     aws        = aws
@@ -163,7 +163,7 @@ The jobs get AWS credentials from GitHub's OIDC token: no AWS key is stored anyw
 
 ### Versions and releases
 
-Every entry of [`CHANGELOG.md`](CHANGELOG.md) starts with its version, optionally followed by a date or a title (`## v0.2.0`, `## v0.2.0 — 2026-11-01`), with the changes under `### Added`, `### Changed`, `### Fixed` and `### Security`, newest first. A site takes its version from the newest entry of the module it runs, and the release job makes it a tag and a GitHub release. A change that a site has to take over is a new entry, and so a new tag. Settings → Version reads the releases of `releases_repository` and shows those after the version of the site.
+Every entry of [`CHANGELOG.md`](CHANGELOG.md) starts with its version (`## 0.9.0`), with the changes under `### Added`, `### Changed`, `### Fixed` and `### Security`, newest first. A site takes its version from the newest entry of the module it runs, and the release job makes it a tag and a GitHub release. A change that a site has to take over is a new entry, and so a new tag. Settings → Version reads the releases of `releases_repository` and shows those after the version of the site.
 
 ### From a workstation
 

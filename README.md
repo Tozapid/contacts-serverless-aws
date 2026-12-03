@@ -89,11 +89,12 @@ The module makes `domain_name` an SES identity (`ses.tf`, unless `ses_identity =
 
 ## Use the module
 
-The root of this repository is the module. It makes no providers: the caller passes `aws` (the region of everything but CloudFront) and `aws.global` (`us-east-1`, CloudFront and its certificate). Every release of [`CHANGELOG.md`](CHANGELOG.md) is a tag `vX.Y.Z`; a site takes a newer version by a newer `ref`, and Settings → Version shows the version of the module and the releases after it.
+The root of this repository is the module, published in the Terraform Registry as [`Tozapid/contacts-serverless/aws`](https://registry.terraform.io/modules/Tozapid/contacts-serverless/aws). It makes no providers: the caller passes `aws` (the region of everything but CloudFront) and `aws.global` (`us-east-1`, CloudFront and its certificate). Every release of [`CHANGELOG.md`](CHANGELOG.md) is a tag `vX.Y.Z` and a version of the module in the Registry; a site takes a newer version by a newer `version`, and Settings → Version shows the version of the module and the releases after it.
 
 ```hcl
 module "contacts" {
-  source = "git::https://github.com/Tozapid/contacts-serverless-aws.git?ref=v0.8.2"
+  source  = "Tozapid/contacts-serverless/aws"
+  version = "0.8.2"
 
   providers = {
     aws        = aws

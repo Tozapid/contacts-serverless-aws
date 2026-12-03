@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.8.3
+## v0.8.3
 
 ### Added
 
@@ -9,23 +9,22 @@
 ### Changed
 
 - The module is in the Terraform Registry as `Tozapid/contacts-serverless/aws`, and the repository is renamed to `terraform-aws-contacts-serverless`, the name the Registry takes. A site takes the module as `source = "Tozapid/contacts-serverless/aws"` with `version = "X.Y.Z"` instead of `git::…?ref=vX.Y.Z`; the old address of the repository still redirects, so a site on a git source keeps working.
-- Versions are written as in the Registry, without a v: the entries of this changelog, the tags and the releases (`0.8.3`); the tags and releases of the earlier versions are made again without it.
 - `releases_repository` defaults to `Tozapid/terraform-aws-contacts-serverless`, and the link to the source on the sign-in page goes there.
 
-## 0.8.2
+## v0.8.2
 
 ### Changed
 
 - The functions run on Python 3.15 with lazy imports (PEP 810, `PYTHON_LAZY_IMPORTS=all`): a module loads when it is first used, so a cold start skips what the request does not need, about a fifth less time to the first answer of the API.
 - The page asks Cognito for the language and the API for the account at the same time when it opens, instead of one after the other.
 
-## 0.8.1
+## v0.8.1
 
 ### Fixed
 
 - The family graph no longer draws lines across people and names: the line from a single parent to a child starts under the parent's name, a person with several spouses stands in the middle with the spouses either side, and a couple with somebody between them is joined by a double arc over the row instead of a line through the people between.
 
-## 0.8.0
+## v0.8.0
 
 ### Added
 
@@ -35,13 +34,13 @@
 
 - The family graph is a family tree: a row per generation, the older above, couples side by side, and the people further out as far as four steps of kinship (friends and colleagues of the open card only). The relation tells the generation, in its key or in the words of the card in any of the four languages ("мама", "прабабушка", "двоюродный дядя", "grandson"). Parents and children are joined from above, a couple with a double line, brothers and sisters without their parents by a bracket, the other kin by a dashed line and the rest by a dotted arc over the row; two people are joined once, whoever's card names whom, and under each name is who the person is to the open card. A person can be dragged and the lines follow; the wheel, a pinch or the buttons zoom ("Fit" shows the whole family, as on opening), and dragging the background pans. Photos are in the circles and the legend shows the lines drawn.
 
-## 0.7.0
+## v0.7.0
 
 ### Added
 
 - A calendar beside Settings, in a window over the page: every birthday and date of the cards on a month grid (a list on a phone), with the age or the years since. The ones the calendars of Google and Apple show and the ones they do not are told apart, with why (the date is kept out of the calendars, or the card is hidden, itself or with its group). 29 February falls on the 28th in other years. The kinds of events above the grid are the filter: a click shows only that kind, a second click all of them again. The window keeps its size from month to month: six weeks of cells of one height, and the events of a busy day scroll inside their cell.
 
-## 0.6.0
+## v0.6.0
 
 ### Added
 
@@ -59,20 +58,20 @@
 - "Deleted" in the menu of the list became the trash in Settings; `#/deleted` opens it.
 - A card is deleted from its editor: the card shows only what it holds and the ways to look at it (history, family graph, vCard), and "Delete" is beside "Cancel" and "Save".
 
-## 0.5.0
+## v0.5.0
 
 ### Changed
 
 - The demo is reset six hours after the first change instead of every hour, and not at all while nobody changes anything: most hours of a demo cost nothing now. The first change through the API (any request but a read that succeeds) makes a one-off schedule `<name>-reset` of EventBridge Scheduler, which calls the reset function `reset_delay_hours` later with the role `<name>-reset-scheduler` and then deletes itself; while it waits, further changes make none. The EventBridge rule of the hourly reset is gone. `reset_schedule` became `reset_delay_hours`, a number of hours (`0`, the default, no reset; `6` in the demo).
 - The sign-in page of the demo says when it goes back to the start: six hours after a change.
 
-## 0.4.1
+## v0.4.1
 
 ### Removed
 
 - `demo/moved.tf`: the state of the demo already keeps its resources under `module.contacts`. A site that still has the resources at the top of its state moves them in its own root module before taking this version.
 
-## 0.4.0
+## v0.4.0
 
 ### Changed
 
@@ -83,19 +82,19 @@
 
 - A preview could not be deployed once the account held ten CloudFront public keys (`TooManyPublicKeys`), a limit that is not raised. A preview (`<name>-pr<N>`) now signs photo cookies with the key of the main site, which publishes its ids in the SSM parameter `/<name>/cloudfront-key-ids`; only the main site makes a key. `photos_key_from` names another stack to borrow from, or `""` for a key of its own. The main site has to be deployed with this version before the first such preview.
 
-## 0.3.0
+## v0.3.0
 
 ### Added
 
 - CloudFront access logs, optional: with `access_logs_bucket` set, the standard logs (v2) of the distribution go to that bucket under `cloudfront/<name>/` as JSON lines, and the S3 server access logs of the photos bucket under `s3/`, for an overview of the account such as [account-serverless-aws](https://github.com/Tozapid/account-serverless-aws) to read. The CI passes the repository variable `ACCESS_LOGS_BUCKET`; unset, there are none.
 
-## 0.2.0
+## v0.2.0
 
 ### Added
 
 - A mail through SES to a user whose sync with Google or iCloud fails: at once when the sign-in is lost, after three failures in a row otherwise; one mail per run of failures, in the language picked on the page, else in English. The stack makes `domain_name` an SES identity with DKIM, MAIL FROM and DMARC for it (`sender_address`, production only; the demo sends nothing).
 
-## 0.1.0
+## v0.1.0
 
 ### Added
 

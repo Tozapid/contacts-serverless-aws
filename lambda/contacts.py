@@ -2276,7 +2276,7 @@ def rsa_sha1_sign(message, key):
 # addresses, does not touch. The list stays an hour in the warm function, and
 # the last one read serves while GitHub does not answer.
 RELEASES_SECONDS = 3600
-VERSION_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
+VERSION_RE = re.compile(r"^v(\d+)\.(\d+)\.(\d+)$")
 ATOM = "{http://www.w3.org/2005/Atom}"
 _releases = None
 

@@ -171,7 +171,7 @@ Every entry of [`CHANGELOG.md`](CHANGELOG.md) starts with its version (`## v0.9.
 cd demo
 terraform init \
   -backend-config="bucket=<state bucket>" \
-  -backend-config="key=contacts-serverless-aws/terraform.tfstate" \
+  -backend-config="key=terraform-aws-contacts-serverless/terraform.tfstate" \
   -backend-config="region=eu-central-1"
 terraform apply
 ```
@@ -180,7 +180,7 @@ terraform apply
 
 Off by default. With `access_logs_bucket` set (the repository variable `ACCESS_LOGS_BUCKET` in CI), `access-logs.tf` turns on the standard logs (v2) of CloudFront: CloudWatch delivers a gzipped JSON line per request from `us-east-1` to `cloudfront/<name>/<yyyy>/<MM>/<dd>/` of that bucket, at no charge for the delivery to S3. A line holds the date and time, the address and country of the viewer, the method, path, status, bytes, time taken, referrer, user agent, cache result and host. The photos bucket also writes S3 server access logs there, under `s3/` partitioned by the date of the request.
 
-The bucket is yours, in the same account: its policy has to let `delivery.logs.amazonaws.com` put objects under `cloudfront/` (and read the bucket ACL) and `logging.s3.amazonaws.com` under `s3/`, conditioned on the account. [account-serverless-aws](https://github.com/Tozapid/account-serverless-aws) reads such a bucket and shows the traffic of each site.
+The bucket is yours, in the same account: its policy has to let `delivery.logs.amazonaws.com` put objects under `cloudfront/` (and read the bucket ACL) and `logging.s3.amazonaws.com` under `s3/`, conditioned on the account. [terraform-aws-account-serverless](https://github.com/Tozapid/terraform-aws-account-serverless) reads such a bucket and shows the traffic of each site.
 
 ## Access and security
 
